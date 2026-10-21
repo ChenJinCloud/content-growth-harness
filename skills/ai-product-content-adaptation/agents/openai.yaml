@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI 产品内容制作"
+  short_description: "按产品品牌和渠道要求制作图文、文章、视频或更新材料，验证资产哈希、来源覆盖和审核记录"
+  default_prompt: "使用 $ai-product-content-adaptation，按我提供的产品配置处理当前任务。"
+policy:
+  allow_implicit_invocation: true

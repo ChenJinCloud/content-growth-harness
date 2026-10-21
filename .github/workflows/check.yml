@@ -1,0 +1,25 @@
+name: Check skill package
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check repository and privacy rules
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 scripts/check_repository.py
+      - name: Check publication receipt states
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 skills/ai-product-content-publishing/scripts/test_receipt.py
+      - name: Check PNG review board
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s skills/wechat-article-format/scripts/tests -v
+      - name: Check two independent product configurations
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 -m unittest discover -s tests -v

@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI 产品内容筛选"
+  short_description: "按产品配置筛选官方与创始人内容，维护可追溯候选池和独立视频清单，不提前分配发布账号"
+  default_prompt: "使用 $ai-product-content-curation，按我提供的产品配置处理当前任务。"
+policy:
+  allow_implicit_invocation: true

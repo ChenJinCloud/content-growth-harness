@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "product": {
+    "id": "orbit-studio",
+    "name": "Orbit Studio",
+    "homepage": "https://example.com/orbit"
+  },
+  "timezone": "Europe/Berlin",
+  "locale": "de-DE",
+  "workspace_root": "./local/orbit-studio",
+  "sources": [
+    {
+      "id": "changelog",
+      "platform": "website",
+      "role": "official",
+      "url": "https://example.com/orbit/updates",
+      "enabled": true,
+      "transport": "manual"
+    }
+  ],
+  "publishing_targets": [
+    {
+      "platform": "newsletter",
+      "account_id": "orbit-editor",
+      "account_name": "Orbit Studio Team"
+    }
+  ],
+  "brand": {
+    "palette": {
+      "accent": "#C2410C"
+    },
+    "body_font_size": 18
+  },
+  "rendering": {
+    "viewport_width": 440,
+    "viewport_height": 956,
+    "dpr": 3
+  },
+  "editorial": {
+    "categories": [
+      "产品案例",
+      "产品更新",
+      "创始人观点",
+      "行业观点",
+      "生态互动",
+      "活动"
+    ]
+  },
+  "integrations": {
+    "collector": null,
+    "browser": null,
+    "document_store": null
+  }
+}
