@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Source Monitor"
+  short_description: "阶段 1：官方与自有账号信源监控、刷新与覆盖缺口核验"
+  default_prompt: "使用 $content-source-monitor，按我的配置文件只读检查各信源覆盖和缺口。"

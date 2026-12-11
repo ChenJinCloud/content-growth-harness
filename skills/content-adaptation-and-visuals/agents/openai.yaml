@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Adaptation & Visuals"
+  short_description: "阶段 4：多平台适配、封面/3:4 卡片、公众号 HTML 排版与材料包校验"
+  default_prompt: "使用 $content-adaptation-and-visuals，按我的配置文件制作审核材料包、视觉或公众号排版。"

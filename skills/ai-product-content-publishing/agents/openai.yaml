@@ -1,6 +1,0 @@
-interface:
-  display_name: "AI 产品内容分发"
-  short_description: "按当前产品的平台账号和精确材料版本执行授权动作，分别记录草稿、排期、审核、公开及视觉审查"
-  default_prompt: "使用 $ai-product-content-publishing，按我提供的产品配置处理当前任务。"
-policy:
-  allow_implicit_invocation: true

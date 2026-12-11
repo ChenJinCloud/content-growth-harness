@@ -1,6 +1,0 @@
-interface:
-  display_name: "AI 产品官方来源监控"
-  short_description: "按当前产品来源名单检查真实采集、成功水位及覆盖缺口，支持现有采集器或人工采集结果的交接"
-  default_prompt: "使用 $ai-product-source-monitor，按我提供的产品配置处理当前任务。"
-policy:
-  allow_implicit_invocation: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Curation & Topics"
+  short_description: "阶段 2：候选池契约筛选、战略选题评分与单篇论证规划"
+  default_prompt: "使用 $content-curation-and-topics，按我的配置文件筛选候选内容或规划本期选题。"

@@ -1,6 +1,0 @@
-interface:
-  display_name: "AI 产品内容分发总路由"
-  short_description: "按产品配置衔接来源监控、候选筛选、内容制作与授权分发，复用已有批次并核对版本和回执"
-  default_prompt: "使用 $ai-product-content-distribution，按我提供的产品配置处理当前任务。"
-policy:
-  allow_implicit_invocation: true

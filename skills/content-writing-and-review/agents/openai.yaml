@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Writing & Review"
+  short_description: "阶段 3：深度写作、口播改写、标题摘要、证据审校与品牌 Messaging"
+  default_prompt: "使用 $content-writing-and-review，按我的品牌配置和素材起草、审校内容或拟定标题摘要。"

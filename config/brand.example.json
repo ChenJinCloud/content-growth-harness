@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "mode": "full-stack",
+  "product": {
+    "id": "example-brand",
+    "name": "Example Brand",
+    "homepage": "https://example.com"
+  },
+  "timezone": "Asia/Shanghai",
+  "locale": "zh-CN",
+  "workspace_root": "./local/example-brand",
+  "workspace": {
+    "modules": [
+      "01-goals-and-metrics",
+      "02-audience-and-icp",
+      "03-brand-context",
+      "04-reference-assets",
+      "05-content-sources",
+      "06-content-production",
+      "07-distribution",
+      "08-lead-handoff",
+      "09-analytics-and-review"
+    ]
+  },
+  "audience": {
+    "icp_segments": [
+      "B2B AI founders",
+      "Growth and developer marketing leads"
+    ],
+    "core_problems": [
+      "How to turn product proof into inbound trust",
+      "How to run repeatable cross-platform content without hallucinated claims"
+    ]
+  },
+  "sources": [
+    {
+      "id": "official-blog",
+      "platform": "website",
+      "role": "official",
+      "url": "https://example.com/blog",
+      "enabled": true,
+      "transport": "manual"
+    },
+    {
+      "id": "founder-x",
+      "platform": "x",
+      "role": "founder",
+      "url": "https://x.com/example_founder",
+      "enabled": true,
+      "transport": "manual"
+    }
+  ],
+  "publishing_targets": [
+    {
+      "platform": "wechat",
+      "account_id": "example-wechat",
+      "account_name": "Example Official Account"
+    },
+    {
+      "platform": "newsletter",
+      "account_id": "example-newsletter",
+      "account_name": "Example Weekly Briefing"
+    }
+  ],
+  "brand": {
+    "palette": {
+      "accent": "#1E40AF",
+      "accent_dark": "#1E3A8A"
+    },
+    "body_font_size": 15
+  },
+  "rendering": {
+    "viewport_width": 440,
+    "viewport_height": 956,
+    "dpr": 3
+  },
+  "editorial": {
+    "categories": [
+      "深度案例",
+      "方法论与实操",
+      "产品更新",
+      "行业观察",
+      "客户问答"
+    ]
+  },
+  "lead_handoff": {
+    "enabled": true,
+    "channels": [
+      "wechat-dm",
+      "booking-form"
+    ],
+    "owner_role": "growth-advisor"
+  }
+}

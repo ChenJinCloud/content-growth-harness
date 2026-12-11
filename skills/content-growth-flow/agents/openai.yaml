@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Growth Flow"
+  short_description: "内容信任与获客工作区总路由（按 Mode A/B/C 动态重组 5 阶段）"
+  default_prompt: "使用 $content-growth-flow，按我提供的品牌配置文件检查当前阶段并推进任务。"

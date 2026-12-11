@@ -1,0 +1,4 @@
+interface:
+  display_name: "Content Publishing & Loop"
+  short_description: "阶段 5：授权发布、回执核验、社群分发文案、线索承接与数据复盘"
+  default_prompt: "使用 $content-publishing-and-loop，按我的配置文件核验发布回执、起草分发文案或做数据复盘。"

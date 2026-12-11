@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "mode": "authority",
+  "product": {
+    "id": "acme-advisory",
+    "name": "Acme Growth Advisory",
+    "homepage": "https://example.com/acme-advisory"
+  },
+  "timezone": "Asia/Shanghai",
+  "locale": "zh-CN",
+  "workspace_root": "./local/acme-advisory",
+  "workspace": {
+    "modules": [
+      "01-goals-and-metrics",
+      "02-audience-and-icp",
+      "03-brand-context",
+      "04-reference-assets",
+      "05-content-sources",
+      "06-content-production",
+      "07-distribution",
+      "08-lead-handoff",
+      "09-analytics-and-review"
+    ]
+  },
+  "audience": {
+    "icp_segments": [
+      "出海 AI SaaS 创始人",
+      "B2B 增长与内容负责人"
+    ],
+    "core_problems": [
+      "有真实项目经验但内容无法稳定沉淀为信任资产",
+      "内容曝光与高意向咨询之间缺少可追溯承接闭环"
+    ]
+  },
+  "sources": [
+    {
+      "id": "partner-x",
+      "platform": "x",
+      "role": "partner",
+      "url": "https://x.com/acme_partner_demo",
+      "enabled": true,
+      "transport": "manual"
+    },
+    {
+      "id": "partner-video",
+      "platform": "xiaohongshu",
+      "role": "partner",
+      "url": "https://example.com/acme-advisory/videos",
+      "enabled": true,
+      "transport": "manual"
+    }
+  ],
+  "publishing_targets": [
+    {
+      "platform": "wechat",
+      "account_id": "acme-advisory-wechat",
+      "account_name": "Acme 增长笔记"
+    },
+    {
+      "platform": "newsletter",
+      "account_id": "acme-advisory-newsletter",
+      "account_name": "Acme Growth Brief"
+    },
+    {
+      "platform": "xiaohongshu",
+      "account_id": "acme-advisory-xhs",
+      "account_name": "Acme 增长研究"
+    }
+  ],
+  "brand": {
+    "palette": {
+      "page_bg": "#F8FAFC",
+      "headline": "#0F172A",
+      "text": "#1E293B",
+      "accent": "#1D4ED8",
+      "accent_dark": "#1E3A8A"
+    },
+    "body_font_size": 15
+  },
+  "rendering": {
+    "viewport_width": 440,
+    "viewport_height": 956,
+    "dpr": 3
+  },
+  "editorial": {
+    "categories": [
+      "出海增长案例",
+      "客户痛点拆解",
+      "行业趋势判断",
+      "实操方法论"
+    ]
+  },
+  "lead_handoff": {
+    "enabled": true,
+    "channels": [
+      "wechat-group",
+      "consult-form"
+    ],
+    "owner_role": "consulting-lead"
+  }
+}
