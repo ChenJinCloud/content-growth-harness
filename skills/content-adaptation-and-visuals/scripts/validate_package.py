@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check distribution assets and evidence. Does not perform visual review."""
+"""Check unified content package assets, editorial gates, and evidence."""
 import argparse
 import hashlib
 import json
@@ -10,6 +10,17 @@ _profile_path = Path(__file__).resolve().parents[2] / "content-growth-flow/scrip
 _profile_spec = _importlib.spec_from_file_location("distribution_product_profile", _profile_path)
 _profile = _importlib.module_from_spec(_profile_spec)
 _profile_spec.loader.exec_module(_profile)
+
+REQUIRED_ASSET_BY_FORMAT = {
+    "screenshot": "image",
+    "article": "body",
+    "newsletter": "body",
+    "social_cards": "image",
+    "video": "video",
+    "update_article": "body",
+    "update_cards": "image",
+    "update_video": "video",
+}
 
 
 def local_file(root, value):
@@ -27,14 +38,21 @@ def validate(path, ready=False, profile=None):
     if data.get("schema_version") != 2:
         raise ValueError("unsupported schema")
     _profile.check_scope(data, profile)
-    _profile.check_source(data.get("source_id"), profile)
-    for key in ("content_id", "version", "source_url", "author"):
+    route = data.get("route", "quick_adapt")
+    if route not in ("quick_adapt", "deep_original"):
+        raise ValueError("invalid route: " + str(route))
+    is_internal = data.get("source_id") in _profile.INTERNAL_SOURCE_IDS
+    _profile.check_source(data.get("source_id"), profile, allow_internal=is_internal)
+    for key in ("content_id", "version", "author"):
         if not isinstance(data.get(key), str) or not data[key].strip():
             raise ValueError("missing " + key)
-    if not data["source_url"].startswith(("https://", "http://")):
-        raise ValueError("source_url requires http(s)")
-    required = {"screenshot": "image", "article": "body", "video": "video", "update_article": "body", "update_cards": "image", "update_video": "video"}
-    if data.get("content_format") not in required:
+    src_url = data.get("source_url")
+    if not is_internal:
+        if not isinstance(src_url, str) or not src_url.startswith(("https://", "http://")):
+            raise ValueError("source_url requires http(s)")
+    elif src_url is not None and (not isinstance(src_url, str) or not src_url.startswith(("https://", "http://"))):
+        raise ValueError("optional source_url must be http(s) or null")
+    if data.get("content_format") not in REQUIRED_ASSET_BY_FORMAT:
         raise ValueError("invalid content format")
     assets = data.get("assets")
     if not isinstance(assets, list) or not assets:
@@ -50,7 +68,7 @@ def validate(path, ready=False, profile=None):
             raise ValueError("asset hash mismatch: " + asset["id"])
         ids[asset["id"]] = asset["role"]
         roles.add(asset["role"])
-    if required[data["content_format"]] not in roles:
+    if REQUIRED_ASSET_BY_FORMAT[data["content_format"]] not in roles:
         raise ValueError("missing material for content format")
     if not isinstance(data.get("source_visual_ids"), list) or not isinstance(data.get("visual_map"), list):
         raise ValueError("source visual inventory required")
@@ -70,6 +88,28 @@ def validate(path, ready=False, profile=None):
         local_file(root, data["board"])
     if not isinstance(data.get("limitations"), list):
         raise ValueError("limitations must be a list")
+
+    # Unified Stage 3 editorial gate (title, summary, review status, zero blocking issues)
+    editorial = data.get("editorial")
+    if editorial is not None:
+        if not isinstance(editorial, dict):
+            raise ValueError("editorial must be an object")
+        for key in ("title", "summary"):
+            if not isinstance(editorial.get(key), str) or not editorial[key].strip():
+                raise ValueError("editorial." + key + " required")
+        rev_status = editorial.get("review_status")
+        if rev_status not in ("pending", "pass", "needs_fix"):
+            raise ValueError("invalid editorial.review_status")
+        blocking = editorial.get("blocking_issues", 0)
+        if type(blocking) is not int or blocking < 0:
+            raise ValueError("editorial.blocking_issues must be a non-negative integer")
+        if rev_status != "pending":
+            local_file(root, editorial.get("review_evidence"))
+        if ready and (rev_status != "pass" or blocking != 0):
+            raise ValueError("editorial review not passed or blocking issues remain")
+    elif ready and route == "deep_original":
+        raise ValueError("deep_original ready package requires editorial review block")
+
     for key in ("source_compare", "mobile", "png_board"):
         review = data.get("reviews", {}).get(key, {})
         if review.get("status") not in ("pending", "pass", "needs_fix", "source_limited"):
@@ -89,7 +129,14 @@ def main():
     a = p.parse_args()
     try:
         data = validate(a.package, a.ready, _profile.load_profile(a.profile))
-        print(json.dumps({"valid": True, "ready_checks": a.ready, "product_id": data["product_id"], "content_id": data["content_id"], "version": data["version"]}))
+        print(json.dumps({
+            "valid": True,
+            "ready_checks": a.ready,
+            "route": data.get("route", "quick_adapt"),
+            "product_id": data["product_id"],
+            "content_id": data["content_id"],
+            "version": data["version"],
+        }))
     except (ValueError, KeyError, TypeError, OSError) as error:
         p.exit(1, str(error) + "\n")
 

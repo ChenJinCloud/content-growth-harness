@@ -25,6 +25,7 @@ class ProductProfileTests(unittest.TestCase):
         self.curate = load('curate', 'skills/content-curation-and-topics/scripts/curate.py')
         self.package = load('package', 'skills/content-adaptation-and-visuals/scripts/validate_package.py')
         self.receipt = load('receipt', 'skills/content-publishing-and-loop/scripts/check_receipt.py')
+        self.loop = load('loop', 'skills/content-publishing-and-loop/scripts/check_loop.py')
         self.profiles = [
             self.profile_module.load_profile(ROOT / 'config/examples' / f'{name}.json')
             for name in ['lumen-chat', 'orbit-studio', 'acme-advisory']
@@ -218,6 +219,122 @@ class ProductProfileTests(unittest.TestCase):
         self.assertTrue((ws / 'ROADMAP.md').is_file())
         for mod in self.profiles[2]['workspace']['modules']:
             self.assertTrue((ws / mod / 'README.md').is_file(), f'missing workspace module {mod}')
+
+    def test_unified_signal_pool_mixes_external_and_internal_routes(self):
+        profile = self.profiles[2]  # acme-advisory
+        pid = profile['product']['id']
+        out_dir = self.root / 'unified-pool'
+        batch = {
+            'schema_version': 2,
+            'product_id': pid,
+            'as_of': '2026-11-15T00:00:00+00:00',
+            'coverage': 'Unified signal pool: external + internal ICP question',
+            'items': [
+                {
+                    'content_id': 'ext-001', 'version': '1',
+                    'signal_type': 'external_post', 'route': 'quick_adapt',
+                    'source_id': profile['sources'][0]['id'],
+                    'published_at': '2026-11-10', 'category': '行业趋势判断', 'form': 'post',
+                    'title': 'Partner note on trust signals', 'author': 'Partner A',
+                    'source_url': 'https://example.com/partner-post',
+                    'media_checked': True, 'has_video': False, 'video_status': None,
+                    'decision': 'include', 'reason': 'Fast insight for social',
+                    'evidence': 'evidence.txt', 'related_ids': [],
+                },
+                {
+                    'content_id': 'icp-q-001', 'version': '1',
+                    'signal_type': 'customer_question', 'route': 'deep_original',
+                    'source_id': 'internal-icp',
+                    'published_at': '2026-11-12', 'category': '客户痛点拆解', 'form': 'case_study',
+                    'title': 'Why high views fail to generate B2B inquiries', 'author': 'Editorial Team',
+                    'source_url': None,
+                    'media_checked': True, 'has_video': False, 'video_status': None,
+                    'decision': 'include', 'reason': 'Recurring ICP question from 02',
+                    'evidence': '02-audience-and-icp/README.md', 'related_ids': ['ext-001'],
+                },
+            ],
+        }
+        summary = self.curate.emit(batch, out_dir, profile)
+        self.assertEqual(summary['included'], 2)
+        md = (out_dir / 'candidates.md').read_text(encoding='utf-8')
+        self.assertIn('quick_adapt', md)
+        self.assertIn('deep_original', md)
+        self.assertIn('customer_question', md)
+
+    def test_deep_original_ready_package_enforces_editorial_review_gate(self):
+        profile = self.profiles[2]
+        root, batch, package, receipt = self.artifacts(profile)
+        package['route'] = 'deep_original'
+        package['source_id'] = 'internal-icp'
+        package['source_url'] = None
+        (root / 'package.json').write_text(json.dumps(package))
+        # Missing editorial block must fail --ready
+        with self.assertRaises(ValueError):
+            self.package.validate(root / 'package.json', ready=True, profile=profile)
+        # Blocking issues > 0 must fail --ready
+        (root / 'review.md').write_text('Review passed: zero blocking issues.')
+        package['editorial'] = {
+            'title': 'Why views fail to generate inquiries',
+            'summary': 'A concrete diagnostic of trust gaps between traffic and B2B leads.',
+            'review_status': 'pass',
+            'review_evidence': 'review.md',
+            'blocking_issues': 1,
+        }
+        (root / 'package.json').write_text(json.dumps(package))
+        with self.assertRaises(ValueError):
+            self.package.validate(root / 'package.json', ready=True, profile=profile)
+        # blocking_issues == 0 passes cleanly
+        package['editorial']['blocking_issues'] = 0
+        (root / 'package.json').write_text(json.dumps(package))
+        validated = self.package.validate(root / 'package.json', ready=True, profile=profile)
+        self.assertEqual(validated['route'], 'deep_original')
+
+    def test_post_publish_loop_validates_metrics_leads_feedback_and_rejects_pii(self):
+        profile = self.profiles[2]
+        root, batch, package, receipt = self.artifacts(profile)
+        (root / 'state.txt').write_text('Published URL verified')
+        (root / 'visual.txt').write_text('Reader view verified')
+        (root / 'baseline.md').write_text('Baseline avg reads: 1200')
+        receipt.update(
+            state='published', visual_status='pass',
+            platform_post_id='post-9001', url='https://example.com/posts/9001',
+            state_evidence='state.txt', visual_evidence='visual.txt',
+        )
+        (root / 'receipt.json').write_text(json.dumps(receipt))
+        loop_data = {
+            'schema_version': 2,
+            'product_id': profile['product']['id'],
+            'content_id': receipt['content_id'],
+            'version': receipt['version'],
+            'receipt': 'receipt.json',
+            'observed_at': '2026-11-20T00:00:00+00:00',
+            'baseline_ref': 'baseline.md',
+            'metrics': {'reads': 1850, 'shares': 94, 'newsletter_clicks': 'missing'},
+            'leads': [{
+                'lead_id': 'L-2026-001',
+                'channel': 'wechat-group',
+                'owner_role': 'consulting-lead',
+                'stated_need': 'Needs a repeatable B2B content trust workflow',
+                'status': 'qualified',
+            }],
+            'feedback_actions': [{
+                'target_module': '02-audience-and-icp',
+                'summary': 'Add reader objection about attribution lag to ICP question bank',
+                'status': 'applied',
+            }],
+        }
+        (root / 'loop.json').write_text(json.dumps(loop_data))
+        res = self.loop.validate(root / 'loop.json', profile=profile)
+        self.assertEqual(res['metrics_observed'], 2)
+        self.assertEqual(res['metrics_missing'], 1)
+        self.assertEqual(res['leads'], 1)
+        self.assertEqual(res['feedback_actions'], 1)
+
+        # Reject inline PII inside lead ledger
+        loop_data['leads'][0]['stated_need'] = 'Contact at buyer' + '@' + 'example.com'
+        (root / 'loop.json').write_text(json.dumps(loop_data))
+        with self.assertRaises(ValueError):
+            self.loop.validate(root / 'loop.json', profile=profile)
 
 
 if __name__ == '__main__':

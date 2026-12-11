@@ -25,6 +25,7 @@ python3 skills/content-curation-and-topics/scripts/curate.py /path/to/batch.json
 python3 skills/content-adaptation-and-visuals/scripts/validate_package.py /path/to/package.json --profile config/brand.local.json --ready
 python3 skills/content-adaptation-and-visuals/scripts/render_wechat.py /path/to/article.md --profile config/brand.local.json --output /path/to/article.html
 python3 skills/content-publishing-and-loop/scripts/check_receipt.py /path/to/receipt.json --profile config/brand.local.json --before-action
+python3 skills/content-publishing-and-loop/scripts/check_loop.py /path/to/loop.json --profile config/brand.local.json
 ```
 
 ## 平台与外部工具

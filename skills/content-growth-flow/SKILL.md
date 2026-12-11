@@ -1,35 +1,49 @@
 ---
 name: content-growth-flow
-description: 内容信任与获客工作区总路由：按业务配置（config/brand.local.json）和当前问题，动态重组产品动态分发（Mode A: distribution）、深度原创获客（Mode B: authority）或混合全栈（Mode C: full-stack）路径，编排信源、选题、写作审校、视觉适配与授权发布闭环。
+description: 内容信任与获客单一闭环总路由：以统一品牌底座（config/brand.local.json + 01–09 工作区）为起点，驱动同一条 content_id 走完「信号入池 → 筛选分流（quick_adapt / deep_original）→ 创作审校 → 视觉打包 → 授权发布 → 线索复盘并回写底座」6 步飞轮。
 ---
 
-# Content Growth Flow（总路由）
+# Content Growth Flow（单一闭环总路由）
 
-核心目标：**用可验证的真实内容建立信任并带来转化或线索**。不同业务不需要从零写两套系统——通过一份配置 `config/brand.local.json` 与 5 个正交阶段原子，按当前问题动态重组路径。
+无论内容起于产品更新、创始人观点、口播视频还是客户真实痛点，底层目的完全一致：**用可验证的真实内容增强信任并带来获客**。
 
-## 1. 模式重组表（按业务问题选择路径）
+本框架不再把「分发」和「获客」拆成两套系统，而是**始终沿同一条 6 步闭环推进**；每条内容在 Step 2 按价值决定加工深度 `route`（`quick_adapt` 轻快出 vs `deep_original` 深度建信任），全程共享同一个 `product_id / content_id / version` 契约链。
 
-详细模式切换与交接门禁见 [模式与重组说明](references/modes.md)。
+## 单一闭环逻辑链
 
-| 模式 (`mode`) | 解决的核心问题 | 启用的工作区模块 | 编排路径 |
-| --- | --- | --- | --- |
-| **`distribution`（Mode A）** | 产品/创始人有持续官方动态与海外原帖，需稳定筛选、改写、截图并授权分发到多平台 | `03` + `05` + `07` | [1. 信源监控](../content-source-monitor/SKILL.md) → [2. 筛选选题](../content-curation-and-topics/SKILL.md) → [4. 适配视觉](../content-adaptation-and-visuals/SKILL.md) → [5. 发布闭环](../content-publishing-and-loop/SKILL.md) |
-| **`authority`（Mode B）** | B2B/咨询/个人品牌需通过深度案例、客户痛点与实操文章建立专业信任并承接线索 | `01`–`09` 完整工作区 | 读 `01–04` 业务上下文 → [2. 筛选选题](../content-curation-and-topics/SKILL.md) → [3. 写作审校](../content-writing-and-review/SKILL.md) → [4. 适配视觉](../content-adaptation-and-visuals/SKILL.md) → [5. 发布闭环](../content-publishing-and-loop/SKILL.md) |
-| **`full-stack`（Mode C）** | 既做官方产品动态分发，又做深度长文建信任获客，共用品牌口径、看板与复盘账本 | `01`–`09` 完整工作区 | 完整串行 `1 → 2 → 3 → 4 → 5` |
+```text
+共享底座：config/brand.local.json + 01 目标 + 02 ICP/客户问题 + 03 品牌证明 + 04 对标
+   │
+   ▼
+Step 1 · 统一信号入池     [content-source-monitor](../content-source-monitor/SKILL.md)
+   │     官方动态 / 创始人观点口播 / 客户真实提问 / 行业案例 → 归一为同一种 Signal
+   ▼
+Step 2 · 统一筛选与分流   [content-curation-and-topics](../content-curation-and-topics/SKILL.md)
+   │     同一把尺子（01×02×03）筛选并分配 content_id + route：
+   │       • quick_adapt   → 轻量速报 / 原帖截图 / 短观点
+   │       • deep_original → 深度案例 / 方法论 / 口播长文（写 Content Plan）
+   ▼
+Step 3 · 创作、标题与审校 [content-writing-and-review](../content-writing-and-review/SKILL.md)
+   │     quick_adapt 核对原文+核心观点；deep_original 完整起草→独立审校(blocking=0)→标题+互补摘要
+   ▼
+Step 4 · 适配、视觉与打包 [content-adaptation-and-visuals](../content-adaptation-and-visuals/SKILL.md)
+   │     多平台正文、封面、3:4 卡片、公众号 HTML + validate_package.py --ready 统一放行
+   ▼
+Step 5 · 授权发布与扩散   [content-publishing-and-loop](../content-publishing-and-loop/SKILL.md)
+   │     账号与授权核验（check_receipt.py --before-action）→ 发布回执 + 社群分发文案
+   ▼
+Step 6 · 线索、复盘与回流 [content-publishing-and-loop](../content-publishing-and-loop/SKILL.md)
+   │     同一 content_id 关联线索与实测数据（check_loop.py）→ 回写 02 客户问题 & 03 Messaging
+   └─────────────────────────────────────────────────────────────────────────▶ 回到共享底座
+```
 
-## 2. 按单次意图直接跳转
+## 按当前任务直接切入
 
-| 用户当前请求 | 路由目标 |
+| 当前想做什么 | 切入入口 |
 | --- | --- |
-| 校验或切换品牌/产品配置 | 运行 `python3 skills/content-growth-flow/scripts/product_profile.py <profile.json>`，规范见 [配置契约](references/profile.md) |
-| 检查采集覆盖、刷新自有/官方账号 | [content-source-monitor](../content-source-monitor/SKILL.md) |
-| 筛选候选池、挑选题、做单篇大纲规划 | [content-curation-and-topics](../content-curation-and-topics/SKILL.md) |
-| 深度写作、口播转长文、起标题摘要、内容审校、打磨品牌 Messaging | [content-writing-and-review](../content-writing-and-review/SKILL.md) |
-| 多平台版本适配、文章封面、3:4 社媒卡片、公众号 HTML 与 PNG 看板 | [content-adaptation-and-visuals](../content-adaptation-and-visuals/SKILL.md) |
-| 授权草稿/发布/排期/修订、社群分发文案、线索承接、数据复盘 | [content-publishing-and-loop](../content-publishing-and-loop/SKILL.md) |
-
-## 3. 跨阶段铁律
-
-1. **先校验 Profile 再执行**：每个产物必须带 `product_id` 与有效 `source_id`，禁止跨品牌混用账号、色板或素材。
-2. **证据边界不越线**：原始信源、机器转写、工作稿、已审阅版本与线上实发版本严格分离；草稿绝不等于已批准，缺少数据标 `unknown/missing`，绝不编造案例或转化数字。
-3. **发布与线索承接必须授权**：安装与校验脚本默认只读；任何真实平台发帖、改稿或对外发送必须拿到明确用户授权并留存回执。
+| 校验品牌配置与工作区范围 | `python3 skills/content-growth-flow/scripts/product_profile.py <brand.local.json>` · [配置契约](references/profile.md) · [路由说明](references/modes.md) |
+| 刷新官方/自有信源、核验采集覆盖 | [content-source-monitor](../content-source-monitor/SKILL.md) |
+| 统一筛选信号池、决定 `quick_adapt`/`deep_original`、写规划 | [content-curation-and-topics](../content-curation-and-topics/SKILL.md) |
+| 深度起草、口播改写、标题摘要、证据审校、提炼 Messaging | [content-writing-and-review](../content-writing-and-review/SKILL.md) |
+| 多平台适配、封面/卡片、公众号 HTML 渲染与 `package.json` 校验 | [content-adaptation-and-visuals](../content-adaptation-and-visuals/SKILL.md) |
+| 授权发布与回执校验、社群文案、线索承接、数据复盘与底座回写 | [content-publishing-and-loop](../content-publishing-and-loop/SKILL.md) |

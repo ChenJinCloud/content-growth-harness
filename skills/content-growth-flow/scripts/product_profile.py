@@ -153,8 +153,13 @@ def check_scope(data, profile=None):
         raise ValueError('artifact/profile product mismatch')
 
 
-def check_source(source_id, profile=None):
+INTERNAL_SOURCE_IDS = {'internal-icp', 'internal-research', 'internal-case'}
+
+
+def check_source(source_id, profile=None, allow_internal=False):
     text(source_id, 'source_id')
+    if allow_internal and source_id in INTERNAL_SOURCE_IDS:
+        return
     if profile is not None and not any(s['id'] == source_id and s['enabled'] for s in profile['sources']):
         raise ValueError('source_id is not enabled in this product profile')
 
