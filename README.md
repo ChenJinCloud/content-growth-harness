@@ -2,7 +2,18 @@
 
 一套**单一闭环的 AI 内容信任与获客工作区框架（Harness）**。
 
-无论是产品官方动态分发、创始人口播转化，还是 B2B 深度案例与客户痛点获客，底层目标完全一致——**用可验证的真实内容建立信任并转化为有效咨询或增长**。本框架不再把它们割裂成两套系统，而是用 **1 份共享底座 + 1 条 6 步闭环生命线 + 5 个离线契约校验器** 统一起来，每条内容只需在筛选阶段按价值选择加工深度（`quick_adapt` 快道 / `deep_original` 深道）。
+> **清晰边界**：本框架专注 **「自然内容 → 专业信任 → 线索/转化」** 这一核心获客引擎。如果你还需要 Product Hunt 发布冷启动、SEO/GEO、红人合作、付费广告等其他增长引擎，可配合 [global-growth-os](https://github.com/ChenJinCloud/global-growth-os) 的对应 Playbook 一起使用。
+
+无论你的起点是产品官方动态、创始人口播，还是 B2B 客户真实痛点，底层都走同一条 **「1 份共享底座 + 6 步闭环生命线 + 5 个离线校验器」**，只在筛选阶段按价值决定走快道（`quick_adapt`）还是深道（`deep_original`）。
+
+## 人机分工：不懂技术也能 10 分钟跑起来
+
+- **人只做 3 件事**：拍板选题方向、核对关键事实与观点、确认最终对外发布。
+- **Agent 负责其余全部**：通过访谈自动生成配置、维护候选/打包/回执/复盘 JSON、计算文件哈希、渲染公众号 HTML 并生成离线运营看板（**无需手写 JSON**）。
+
+👉 **新手直接从这里进**：
+- [10 分钟冷启动指南（Step 0 8 问初始化 + 0 粉丝生存法则 + 每周 3 小时节奏）](docs/ONBOARDING.md)
+- [完整跑通 Step 1 → Step 6 的端到端实战样板（Worked Walkthrough）](examples/worked-walkthrough/README.md)
 
 ## 完整逻辑链（同一条 `content_id` 闭环飞轮）
 
@@ -40,13 +51,13 @@
                                   └─────────────────────────▶ 回到共享底座，驱动下一轮
 ```
 
-## 组成
+## 核心组成
 
 ### 1. 六个正交 Skill（`skills/`，兼容同级安装）
 
 | Skill | 阶段 | 核心职责与离线校验器 |
 | --- | --- | --- |
-| [content-growth-flow](skills/content-growth-flow/SKILL.md) | **总路由** | 串联 6 步单一闭环；`scripts/product_profile.py` |
+| [content-growth-flow](skills/content-growth-flow/SKILL.md) | **总路由** | Step 0 冷启动访谈 + 串联 6 步闭环；`scripts/product_profile.py` |
 | [content-source-monitor](skills/content-source-monitor/SKILL.md) | **Step 1** | 官方信源与自有/创始人账号刷新、覆盖时间窗与缺口审计 |
 | [content-curation-and-topics](skills/content-curation-and-topics/SKILL.md) | **Step 2** | 统一 4 类信号筛选与 `quick_adapt`/`deep_original` 分流；`scripts/curate.py` |
 | [content-writing-and-review](skills/content-writing-and-review/SKILL.md) | **Step 3** | 深度写作、口播转写、4 类标题摘要、分级证据审校与品牌 Messaging |
@@ -61,23 +72,31 @@
 - **生产与分发（05–07）**：`05-content-sources` · `06-content-production` · `07-distribution`
 - **闭环与回流（08–09）**：`08-lead-handoff` · `09-analytics-and-review`
 
+### 3. 本地离线 HTML 内容运营看板（`scripts/build_ops_board.py`）
+
+一键把你的内容排期、可复制社群/朋友圈分发文案、信源状态与复盘线索渲染成单文件本地 HTML（浏览器自动本地保存，支持导出/导入 JSON 备份）：
+
+```bash
+python3 scripts/build_ops_board.py \
+  --profile config/examples/acme-advisory.json \
+  --data examples/ops-board/board-data.example.json \
+  --output /tmp/ops-board.html
+```
+
 ## 快速开始
 
 1. 按 [安装与配置](docs/SETUP.md) 将 `skills/` 下 6 个目录安装为同级 Skill。
-2. 复制 `config/brand.example.json` 为 `config/brand.local.json`，填写品牌、配色、信源与发布目标（凭据存外部安全存储）。
-3. 校验配置并启动闭环：
+2. 新手直接对 Agent 说「用 `$content-growth-flow` 进入 Step 0 冷启动初始化」；熟手可直接复制 `config/brand.example.json` 为 `config/brand.local.json` 并运行校验：
 
 ```bash
 python3 skills/content-growth-flow/scripts/product_profile.py config/brand.local.json
 ```
 
-> 用 `$content-growth-flow`，按我提供的 `config/brand.local.json` 检查当前信号池、推进指定 `content_id` 或核验闭环回执。
-
 ## 多业务虚构示例（零改代码切换）
 
 - [Lumen Chat](config/examples/lumen-chat.json)（偏 `quick_adapt` 产品动态分发）
 - [Orbit Studio](config/examples/orbit-studio.json)（多渠道产品分发）
-- [Acme Growth Advisory](config/examples/acme-advisory.json)（偏 `deep_original` B2B 咨询建信任与线索闭环）
+- [Acme Growth Advisory](config/examples/acme-advisory.json)（偏 `deep_original` B2B 咨询建信任与线索闭环，配套 [完整实战样板](examples/worked-walkthrough/README.md)）
 
 阶段交接与 schema 见 [阶段交接契约](docs/CONTRACTS.md)，脱敏红线见 [脱敏与数据范围](docs/SANITIZATION.md)。
 

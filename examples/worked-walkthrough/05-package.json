@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "product_id": "acme-advisory",
+  "route": "deep_original",
+  "source_id": "internal-icp",
+  "content_id": "acme-001",
+  "version": "1",
+  "content_format": "article",
+  "source_url": null,
+  "author": "Acme Editorial",
+  "editorial": {
+    "title": "为什么很多 B2B 内容有阅读，却几乎没有有效咨询",
+    "summary": "从客户真实决策卡点、证据边界与克制 CTA 三个维度，拆解阅读高却 0 咨询的根因与本周可执行改法。",
+    "review_status": "pass",
+    "review_evidence": "04-review.md",
+    "blocking_issues": 0
+  },
+  "assets": [
+    {
+      "id": "body",
+      "path": "05-body.html",
+      "role": "body",
+      "sha256": "d9eafd8611861dd9993680e7cde5e525a18f76a2c2bffa4fefed3a69ab4d9abc"
+    }
+  ],
+  "source_visual_ids": [],
+  "visual_map": [],
+  "board": null,
+  "limitations": [],
+  "reviews": {
+    "source_compare": {
+      "status": "pass",
+      "evidence": "evidence-review.txt"
+    },
+    "mobile": {
+      "status": "pass",
+      "evidence": "evidence-review.txt"
+    },
+    "png_board": {
+      "status": "pass",
+      "evidence": "evidence-review.txt"
+    }
+  }
+}

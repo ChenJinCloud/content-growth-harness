@@ -1,0 +1,1 @@
+Verified reader-side rendering on mobile width (synthetic walkthrough).

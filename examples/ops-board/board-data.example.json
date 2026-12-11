@@ -1,0 +1,59 @@
+{
+  "product_id": "acme-advisory",
+  "content": [
+    {
+      "content_id": "acme-001",
+      "route": "deep_original",
+      "title": "为什么很多 B2B 内容有阅读，却几乎没有有效咨询",
+      "summary": "从客户真实决策卡点、证据边界与克制 CTA 三个维度，拆解阅读高却 0 咨询的根因。",
+      "account": "Acme 增长笔记",
+      "scheduled_for": "2026-11-14 10:00",
+      "status": "published",
+      "distribution_copy": {
+        "微信交流群": "最近好几位做 B2B 增长的朋友都聊到同一个问题：公众号有几千阅读，但几乎没有有效咨询。整理了一篇简短拆解，核心就三点：别把泛科普当建信任、把适用边界写清楚、文末只留 1 个低摩擦动作。https://example.com/acme-advisory/posts/acme-001",
+        "朋友圈": "写完这篇最大的感受：很多团队不是内容写得不够勤，而是选题全来自热点，几乎没来自客户上周问住你的问题。把本周能立刻改的 3 个动作整理成了 1 页纸。",
+        "短平台(即刻/X)": "B2B 内容有阅读没咨询，90% 不是流量问题，是信任断层：1) 没回答真实决策卡点；2) 缺可核验步骤与不适用边界；3) 文末无低摩擦下一步。https://example.com/acme-advisory/posts/acme-001"
+      }
+    },
+    {
+      "content_id": "acme-002",
+      "route": "quick_adapt",
+      "title": "海外买家在决策前如何用 AI 工具核验供应商案例",
+      "summary": "来自 partner-x 一手观察，快速改编为短观点帖。",
+      "account": "Acme 增长研究",
+      "scheduled_for": "2026-11-16 10:00",
+      "status": "draft_saved",
+      "distribution_copy": {}
+    }
+  ],
+  "loops": [
+    {
+      "content_id": "acme-001",
+      "observed_at": "2026-11-21T18:00:00+08:00",
+      "metrics": {
+        "wechat_reads": 1850,
+        "wechat_shares": 96,
+        "newsletter_clicks": "missing"
+      },
+      "leads": [
+        {
+          "lead_id": "L-DEMO-001",
+          "status": "qualified",
+          "stated_need": "团队写了两月公众号无咨询，希望梳理选题与线索承接闭环"
+        }
+      ],
+      "feedback_actions": [
+        {
+          "target_module": "02-audience-and-icp",
+          "status": "applied",
+          "summary": "新增高频客户追问：0 粉丝前 30 天如何拿到首批 50 位精准读者"
+        },
+        {
+          "target_module": "06-content-production",
+          "status": "planned",
+          "summary": "下周优先安排 1 篇 0 粉丝冷启动实操清单"
+        }
+      ]
+    }
+  ]
+}

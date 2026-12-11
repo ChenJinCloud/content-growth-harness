@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "product_id": "acme-advisory",
+  "as_of": "2026-11-15T10:00:00+08:00",
+  "coverage": "2026-11-08 ~ 2026-11-15：覆盖 partner-x 全部帖子 + 02 客户问题库本周新增 3 条",
+  "items": [
+    {
+      "content_id": "acme-001",
+      "version": "1",
+      "signal_type": "customer_question",
+      "route": "deep_original",
+      "source_id": "internal-icp",
+      "published_at": "2026-11-12",
+      "category": "客户痛点拆解",
+      "form": "article",
+      "title": "为什么很多 B2B 内容有阅读却几乎没有有效咨询",
+      "author": "Acme Editorial",
+      "source_url": null,
+      "media_checked": true,
+      "has_video": false,
+      "video_status": null,
+      "decision": "include",
+      "reason": "近两周 4 位出海 SaaS 创始人重复问到同一痛点，适合做成常青信任长文。",
+      "evidence": "02-content-plan.md",
+      "related_ids": [
+        "acme-002"
+      ]
+    },
+    {
+      "content_id": "acme-002",
+      "version": "1",
+      "signal_type": "external_post",
+      "route": "quick_adapt",
+      "source_id": "partner-x",
+      "published_at": "2026-11-11T09:00:00+08:00",
+      "category": "行业趋势判断",
+      "form": "post",
+      "title": "海外买家在决策前如何用 AI 工具核验供应商案例",
+      "author": "Partner Demo",
+      "source_url": "https://example.com/acme-advisory/partner-post-002",
+      "media_checked": true,
+      "has_video": false,
+      "video_status": null,
+      "decision": "include",
+      "reason": "一手观察直接印证高信任内容必须带可核验证据，适合快速改写短帖。",
+      "evidence": "02-content-plan.md",
+      "related_ids": [
+        "acme-001"
+      ]
+    }
+  ]
+}

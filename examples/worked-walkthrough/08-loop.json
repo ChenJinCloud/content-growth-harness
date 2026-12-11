@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "product_id": "acme-advisory",
+  "content_id": "acme-001",
+  "version": "1",
+  "receipt": "06-receipt.json",
+  "observed_at": "2026-11-21T18:00:00+08:00",
+  "baseline_ref": "baseline.md",
+  "metrics": {
+    "wechat_reads": 1850,
+    "wechat_shares": 96,
+    "newsletter_clicks": "missing"
+  },
+  "leads": [
+    {
+      "lead_id": "L-DEMO-001",
+      "channel": "wechat-group",
+      "owner_role": "consulting-lead",
+      "stated_need": "团队写了两月公众号无咨询，希望梳理选题与线索承接闭环",
+      "status": "qualified"
+    }
+  ],
+  "feedback_actions": [
+    {
+      "target_module": "02-audience-and-icp",
+      "summary": "新增高频客户追问：0 粉丝前 30 天如何拿到首批 50 位精准读者",
+      "status": "applied"
+    },
+    {
+      "target_module": "06-content-production",
+      "summary": "下周优先安排 1 篇 0 粉丝冷启动实操清单，保持客户痛点选题占比 >= 50%",
+      "status": "planned"
+    }
+  ]
+}

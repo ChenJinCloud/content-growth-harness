@@ -336,6 +336,34 @@ class ProductProfileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.loop.validate(root / 'loop.json', profile=profile)
 
+    def test_worked_walkthrough_passes_all_lifecycle_validators(self):
+        profile = self.profile_module.load_profile(ROOT / 'config/examples/acme-advisory.json')
+        ex = ROOT / 'examples/worked-walkthrough'
+        batch = json.loads((ex / '01-batch.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(self.curate.validate(batch, profile)), 2)
+        pkg = self.package.validate(ex / '05-package.json', ready=True, profile=profile)
+        self.assertEqual(pkg['route'], 'deep_original')
+        rec = self.receipt.validate(ex / '06-receipt.json', before=False, profile=profile)
+        self.assertTrue(rec['complete'])
+        lp = self.loop.validate(ex / '08-loop.json', profile=profile)
+        self.assertEqual(lp['leads'], 1)
+        self.assertEqual(lp['feedback_actions'], 2)
+
+    def test_ops_board_builder_generates_offline_html(self):
+        out = self.root / 'ops-board.html'
+        res = subprocess.run(
+            [sys.executable, str(ROOT / 'scripts/build_ops_board.py'),
+             '--profile', str(ROOT / 'config/examples/acme-advisory.json'),
+             '--data', str(ROOT / 'examples/ops-board/board-data.example.json'),
+             '--output', str(out)],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        html_text = out.read_text(encoding='utf-8')
+        self.assertIn('Acme Growth Advisory', html_text)
+        self.assertIn('acme-001', html_text)
+        self.assertIn('#1D4ED8', html_text)
+
 
 if __name__ == '__main__':
     unittest.main()

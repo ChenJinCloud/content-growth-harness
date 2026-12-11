@@ -1,0 +1,31 @@
+{
+  "schema_version": 2,
+  "product_id": "acme-advisory",
+  "content_id": "acme-001",
+  "version": "1",
+  "platform": "wechat",
+  "account_id": "acme-advisory-wechat",
+  "account_name": "Acme 增长笔记",
+  "observed_account_id": "acme-advisory-wechat",
+  "observed_account_name": "Acme 增长笔记",
+  "account_evidence": "evidence-account.txt",
+  "package": "05-package.json",
+  "action": "publish",
+  "state": "published",
+  "visual_status": "pass",
+  "recorded_at": "2026-11-14T10:00:00+08:00",
+  "notes": "Synthetic walkthrough publication receipt",
+  "platform_post_id": "acme-post-001",
+  "url": "https://example.com/acme-advisory/posts/acme-001",
+  "state_evidence": "evidence-state.txt",
+  "visual_evidence": "evidence-visual.txt",
+  "authorization": {
+    "product_id": "acme-advisory",
+    "content_id": "acme-001",
+    "version": "1",
+    "platform": "wechat",
+    "account_id": "acme-advisory-wechat",
+    "action": "publish",
+    "evidence": "Explicit walkthrough publish approval"
+  }
+}

@@ -1,0 +1,1 @@
+Synthetic mobile viewport, source comparison, and formatting check passed.

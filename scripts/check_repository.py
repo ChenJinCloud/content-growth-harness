@@ -63,7 +63,7 @@ def check(root=ROOT):
         if not match or not re.search(r'^name:\s*' + re.escape(name) + r'\s*$', match[1], re.M) or not re.search(r'^description:\s*\S', match[1], re.M):
             errors.append(f'{name}: invalid frontmatter')
 
-    allowed_suffixes = {'.md', '.py', '.mjs', '.yaml', '.yml', '.json'}
+    allowed_suffixes = {'.md', '.py', '.mjs', '.yaml', '.yml', '.json', '.html', '.txt'}
     for path in files:
         rel = path.relative_to(root)
         if path.is_symlink() or (path.suffix not in allowed_suffixes and rel.as_posix() not in ('.gitignore', 'LICENSE')):

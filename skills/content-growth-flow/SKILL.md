@@ -41,6 +41,7 @@ Step 6 · 线索、复盘与回流 [content-publishing-and-loop](../content-publ
 
 | 当前想做什么 | 切入入口 |
 | --- | --- |
+| **我是新人，从 0 初始化整套系统** | 按 [Step 0 冷启动引导](references/onboarding.md) 访谈生成首版配置、极简 `01`–`04` 与前 3 篇选题 |
 | 校验品牌配置与工作区范围 | `python3 skills/content-growth-flow/scripts/product_profile.py <brand.local.json>` · [配置契约](references/profile.md) · [路由说明](references/modes.md) |
 | 刷新官方/自有信源、核验采集覆盖 | [content-source-monitor](../content-source-monitor/SKILL.md) |
 | 统一筛选信号池、决定 `quick_adapt`/`deep_original`、写规划 | [content-curation-and-topics](../content-curation-and-topics/SKILL.md) |
